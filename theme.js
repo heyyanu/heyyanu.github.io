@@ -2,9 +2,10 @@
 (() => {
   const root = document.documentElement;
   const key = 'portfolio-theme';
-  let current = 'light';
+  let current = 'dark';
   try {
-    if (localStorage.getItem(key) === 'dark') current = 'dark';
+    const saved = localStorage.getItem(key);
+    if (saved === 'dark' || saved === 'light') current = saved;
   } catch { /* Theme remains usable without browser storage. */ }
   root.dataset.theme = current;
 
@@ -30,4 +31,5 @@
     button.addEventListener('animationend', () => button.classList.remove('pulled'));
   }, { once: true });
 })();
+
 

@@ -6,9 +6,10 @@ query.addEventListener('keydown',e=>{if(e.key==='Enter'){(cards.find(c=>!c.hidde
 for(const b of filters)b.addEventListener('click',()=>{selected=b.dataset.filter;for(const x of filters){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}filter()});
 for(const a of document.querySelectorAll('[data-search]'))a.addEventListener('click',()=>{query.value=a.dataset.search;selected='all';for(const x of filters){x.classList.toggle('active',x.dataset.filter==='all');x.setAttribute('aria-pressed',String(x.dataset.filter==='all'))}filter()});
 const anchors=[...document.querySelectorAll('.nav a')];
-function activate(id){for(const a of anchors){const active=a.getAttribute('href')==='#'+id;a.classList.toggle('active',active);if(active){a.setAttribute('aria-current','location');document.querySelector('#crumb').textContent=a.textContent.trim()}else a.removeAttribute('aria-current')}}
+function activate(id){for(const a of anchors){const active=a.getAttribute('href')==='#'+id;a.classList.toggle('active',active);if(active){a.setAttribute('aria-current','location')}else a.removeAttribute('aria-current')}}
 for(const a of anchors)a.addEventListener('click',()=>{activate(a.hash.slice(1))});
 const sections=[...document.querySelectorAll('main section[id]')];
 let ticking=false;function sync(){let id='home';for(const section of sections){if(section.getBoundingClientRect().top<160)id=section.id}activate(id);ticking=false}
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(sync)}},{passive:true});sync();
+
 
