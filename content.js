@@ -39,7 +39,6 @@ try{
  }else{
  const p=entries.filter(e=>e.kind==='project'),w=entries.filter(e=>e.kind==='writing');
  replaceEntries('#projects','project',p,project);replaceEntries('#writing','writing',w,writing);
- const counts=document.querySelectorAll('.signals strong');if(counts.length>=2){counts[0].textContent=p.length;counts[1].textContent=w.length}
  const recent=document.querySelector('.right-rail .rail-card');if(recent)recent.innerHTML='<h3>Recently published</h3>'+[...entries].sort((a,b)=>s(b.date).localeCompare(s(a.date))).slice(0,4).map(e=>'<a href="'+esc(link(e))+'">'+esc(e.title)+'<span>'+esc(e.kind==='project'?'Project':'Write-up')+'</span></a>').join('');
  }
 }catch{if(document.querySelector('#article-root'))document.querySelector('#article-root').textContent='Unable to load this article.'}
