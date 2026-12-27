@@ -18,10 +18,10 @@ main{padding:36px clamp(18px,3vw,46px) 0;max-width:1320px;margin:auto}.intro{pos
 /* Pendant theme switch: cord anchored to the top and glass hanging below the header. */
 .topbar{padding-block:0;min-height:68px;overflow:visible}
 .header-tools{align-self:stretch;padding-right:72px}
-.theme-bulb{width:60px;height:98px;position:relative;display:grid;place-items:center;flex:none;border:0;border-radius:0 0 30px 30px;padding:0;background:transparent;color:var(--text);touch-action:manipulation;overflow:visible}
+.theme-bulb{width:60px;height:89px;position:relative;display:grid;place-items:center;flex:none;border:0;border-radius:0 0 30px 30px;padding:0;background:transparent;color:var(--text);touch-action:manipulation;overflow:visible}
 .topbar .theme-bulb{position:absolute;top:0;right:clamp(18px,3vw,46px)}
 .theme-bulb:focus-visible{outline-offset:2px}
-.theme-bulb .bulb-pendant{width:60px;height:98px;overflow:visible;transform-origin:50% 0;stroke-width:1.6}
+.theme-bulb .bulb-pendant{width:60px;height:89px;overflow:visible;transform-origin:50% 0;stroke-width:1.6}
 .bulb-wire{stroke:var(--muted);stroke-width:2}
 .bulb-socket{fill:#6b726d;stroke:#424b48}
 .bulb-socket-rings{stroke:#aeb2ac;stroke-width:1.3}
@@ -41,5 +41,5 @@ main{padding:36px clamp(18px,3vw,46px) 0;max-width:1320px;margin:auto}.intro{pos
 .detail-top{align-items:flex-start;min-height:67px}
 .detail-top .theme-bulb{margin-top:-32px;margin-bottom:-17px}
 @media(min-width:771px) and (max-width:1050px){.intro{padding-right:58px}}
-@media(max-width:770px){.topbar{min-height:67px;padding:0 12px 0 16px}.header-tools{gap:9px;padding-right:61px}.search{min-width:0}.topbar .theme-bulb{right:10px;width:52px;height:85px}.theme-bulb .bulb-pendant{width:52px;height:85px}.intro{padding-top:42px}.detail-top .theme-bulb{margin-top:-32px}}
+@media(max-width:770px){.topbar{min-height:67px;padding:0 12px 0 16px}.header-tools{gap:9px;padding-right:61px}.search{min-width:0}.topbar .theme-bulb{right:10px;width:52px;height:77px}.theme-bulb .bulb-pendant{width:52px;height:77px}.intro{padding-top:42px}.detail-top .theme-bulb{margin-top:-32px}}
 @media(prefers-reduced-motion:reduce){.theme-bulb.pulled .bulb-pendant{animation:none}}
