@@ -16,6 +16,7 @@
       root.dataset.theme = name;
       button.setAttribute('aria-pressed', String(name === 'dark'));
       button.title = name === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label',button.title);
     }
     apply(current);
     button.addEventListener('click', () => {
@@ -29,3 +30,4 @@
     button.addEventListener('animationend', () => button.classList.remove('pulled'));
   }, { once: true });
 })();
+

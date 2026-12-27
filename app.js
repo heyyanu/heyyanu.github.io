@@ -1,8 +1,8 @@
 const query=document.querySelector('#query'),filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.searchable')],empty=document.querySelector('#no-results');
 let selected='all';
-function filter(){const q=query.value.trim().toLowerCase();let matches=0;for(const card of cards){const hit=!q||((card.textContent+' '+card.dataset.keywords).toLowerCase().includes(q));const category=card.dataset.kind!=='writing'||selected==='all'||card.dataset.category.split(' ').includes(selected);card.hidden=!(hit&&category);if(!card.hidden)matches++;}empty.hidden=matches!==0;}
+function filter(){const q=query.value.trim().toLowerCase();let matches=0;for(const card of cards){const hit=!q||((card.textContent+' '+card.dataset.keywords).toLowerCase().includes(q));const category=card.dataset.kind!=='writing'||selected==='all'||(card.dataset.category||'').split(' ').includes(selected);card.hidden=!(hit&&category);if(!card.hidden)matches++;}empty.hidden=matches!==0;}
 query.addEventListener('input',filter);
-query.addEventListener('keydown',e=>{if(e.key==='Enter'){document.querySelector('#projects').scrollIntoView();}});
+query.addEventListener('keydown',e=>{if(e.key==='Enter'){(cards.find(c=>!c.hidden)||empty).scrollIntoView({block:'center'});}});
 for(const b of filters)b.addEventListener('click',()=>{selected=b.dataset.filter;for(const x of filters){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}filter()});
 for(const a of document.querySelectorAll('[data-search]'))a.addEventListener('click',()=>{query.value=a.dataset.search;selected='all';for(const x of filters){x.classList.toggle('active',x.dataset.filter==='all');x.setAttribute('aria-pressed',String(x.dataset.filter==='all'))}filter()});
 const anchors=[...document.querySelectorAll('.nav a')];
@@ -11,3 +11,4 @@ for(const a of anchors)a.addEventListener('click',()=>{activate(a.hash.slice(1))
 const sections=[...document.querySelectorAll('main section[id]')];
 let ticking=false;function sync(){let id='home';for(const section of sections){if(section.getBoundingClientRect().top<160)id=section.id}activate(id);ticking=false}
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(sync)}},{passive:true});sync();
+

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Portfolio editor | Anudev VP</title><link rel="icon" href="../favicon.svg"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<main class="admin-page">
+<header class="admin-header">
+ <div><a class="plain-link" href="../">← Portfolio</a><h1>Portfolio editor</h1><p>Manage projects and technical write-ups before committing them to GitHub.</p></div>
+ <button id="theme" class="button secondary" type="button" aria-label="Switch theme">Toggle theme</button>
+</header>
+<div class="editor-notice"><strong>Publishing is protected by GitHub.</strong> This public, credential-free editor only prepares local changes. It cannot make changes on the server. Never enter private information or secrets into published entries. Nothing is stored when you close this page.</div>
+<p id="status" class="form-message" role="status" aria-live="polite">Loading published entries…</p>
+<div class="admin-grid" id="editor" hidden>
+ <aside class="admin-list">
+  <div class="admin-list-head"><h2>Entries <span id="count"></span></h2><button id="new" class="button primary" type="button">+ New entry</button></div>
+  <label class="admin-label">Search entries<input id="find" type="search" placeholder="Title or category"></label>
+  <div id="entries"></div>
+ </aside>
+ <section class="admin-form-panel">
+  <div class="admin-list-head"><h2 id="form-heading">Edit entry</h2><span class="entry-state" id="entry-state">Local editor</span></div>
+  <form id="entry-form" autocomplete="off">
+   <div class="form-row">
+    <label class="admin-label">Type<select name="kind"><option value="project">Project</option><option value="writing">Write-up</option></select></label>
+    <label class="admin-label">Display order<input name="order" type="number" min="1" max="9999" required></label>
+   </div>
+   <label class="admin-label">Title<input name="title" maxlength="160" required></label>
+   <label class="admin-label">Summary<textarea name="summary" rows="3" maxlength="1200" required></textarea></label>
+   <div class="form-row">
+    <label class="admin-label">Category<input name="category" maxlength="80" required></label>
+    <label class="admin-label">Date (YYYY or YYYY-MM-DD)<input name="date" maxlength="10" placeholder="2026-12-27"></label>
+   </div>
+   <label class="admin-label">Metadata / read time<input name="meta" maxlength="120" placeholder="Medium · 5 min read"></label>
+   <label class="admin-label">Tags (comma-separated)<input name="tags" placeholder="SIEM, Python, AWS"></label>
+   <label class="admin-label">Primary link (HTTPS)<input name="url" type="url" maxlength="2048" placeholder="https://github.com/…"></label>
+   <label class="admin-label">Secondary link (HTTPS)<input name="secondary" type="url" maxlength="2048"></label>
+   <label class="admin-label">Cover image path (optional)<input name="cover" maxlength="200" placeholder="assets/cover.webp"></label>
+   <p class="admin-help">Upload images separately through GitHub into assets/. Only PNG, JPEG and WebP paths are accepted.</p>
+   <label class="admin-label">Article body (optional, plain text)<textarea name="body" rows="7" maxlength="50000" placeholder="Write your article here. Separate paragraphs with blank lines."></textarea></label>
+   <label class="checkline" id="featured-line"><input name="featured" type="checkbox"> Feature this project</label>
+   <div class="admin-actions"><button type="submit" class="button primary">Apply local changes</button><button type="button" id="reset" class="button secondary">Undo field edits</button><button type="button" id="delete" class="button secondary danger">Remove entry</button></div>
+   <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+  </form>
+  <section class="publish-panel">
+   <h2>Publish changes</h2>
+   <p class="admin-help">Apply your edits, then copy the complete updated HTML. Open the GitHub editor, replace its contents, review the diff and commit to main using your GitHub account. GitHub Pages will deploy the commit.</p>
+   <div class="admin-actions"><button type="button" id="copy" class="button primary" disabled>Copy updated HTML</button><button type="button" id="download" class="button secondary" disabled>Download index.html</button><a class="button secondary" href="https://github.com/heyyanu/heyyanu.github.io/edit/main/index.html" target="_blank" rel="noopener noreferrer">Open GitHub editor</a></div>
+   <p class="admin-help">For page design, biography or contact changes, edit <a class="plain-link" href="https://github.com/heyyanu/heyyanu.github.io/edit/main/index.html" target="_blank" rel="noopener noreferrer">index.html on GitHub</a> directly.</p>
+   <p id="publish-message" class="form-message" role="status" aria-live="polite"></p>
+   <textarea id="output" class="editor-output" aria-label="Generated HTML for manual copying" rows="6" readonly hidden></textarea>
+  </section>
+ </section>
+</div>
+<noscript>JavaScript is required to prepare edits. You can still use the authenticated <a href="https://github.com/heyyanu/heyyanu.github.io/edit/main/index.html">GitHub editor</a>.</noscript>
+</main>
+<script type="module" src="editor.js"></script>
+</body></html>

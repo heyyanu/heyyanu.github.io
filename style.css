@@ -43,3 +43,15 @@ main{padding:36px clamp(18px,3vw,46px) 0;max-width:1320px;margin:auto}.intro{pos
 @media(min-width:771px) and (max-width:1050px){.intro{padding-right:58px}}
 @media(max-width:770px){.topbar{min-height:67px;padding:0 12px 0 16px}.header-tools{gap:9px;padding-right:61px}.search{min-width:0}.topbar .theme-bulb{right:10px;width:52px;height:77px}.theme-bulb .bulb-pendant{width:52px;height:77px}.intro{padding-top:42px}.detail-top .theme-bulb{margin-top:-32px}}
 @media(prefers-reduced-motion:reduce){.theme-bulb.pulled .bulb-pendant{animation:none}}
+
+
+/* Credential-free content editor. GitHub is the publication authority. */
+[hidden]{display:none!important}
+.admin-page{margin:0 auto}
+.editor-notice{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--panel);border-radius:8px;padding:14px 18px;margin:0 0 24px;color:var(--muted);font-size:14px}
+.editor-notice strong{color:var(--text)}
+.publish-panel{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.publish-panel h2{font:500 25px Georgia,serif;margin:0}
+.editor-output{display:block;width:100%;margin-top:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);font:13px monospace;resize:vertical}
+.admin-page select:focus-visible,.admin-page textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.admin-page .button:disabled{cursor:not-allowed}
