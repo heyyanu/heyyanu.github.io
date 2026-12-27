@@ -1,10 +1,3 @@
-const root=document.documentElement;
-const theme=document.querySelector('#theme');
-function applyTheme(name){root.dataset.theme=name;theme.setAttribute('aria-label',name==='dark'?'Switch to light mode':'Switch to dark mode');}
-let saved;
-try{saved=localStorage.getItem('portfolio-theme')}catch{}
-applyTheme(saved==='dark'?'dark':'light');
-theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';applyTheme(next);try{localStorage.setItem('portfolio-theme',next)}catch{}});
 const query=document.querySelector('#query'),filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.searchable')],empty=document.querySelector('#no-results');
 let selected='all';
 function filter(){const q=query.value.trim().toLowerCase();let matches=0;for(const card of cards){const hit=!q||((card.textContent+' '+card.dataset.keywords).toLowerCase().includes(q));const category=card.dataset.kind!=='writing'||selected==='all'||card.dataset.category.split(' ').includes(selected);card.hidden=!(hit&&category);if(!card.hidden)matches++;}empty.hidden=matches!==0;}

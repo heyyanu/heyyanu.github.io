@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Anudev VP — SOC analyst, detection, AI security, DevSecOps and technical research portfolio.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="color-scheme" content="light dark"><title>Anudev VP | Security Portfolio</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="theme.js"></script><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,15 @@
     <div class="breadcrumb">Portfolio <span>/</span> <span id="crumb">Home</span></div>
     <div class="header-tools">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="Search work…" aria-label="Search projects and write-ups"></label>
-      <button id="theme" class="icon-button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 13.7A9 9 0 0 1 10.3 3 9 9 0 1 0 21 13.7Z"/></svg></button>
+      <button id="theme" class="theme-bulb" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+  <svg class="bulb-pendant" viewBox="0 0 44 67" aria-hidden="true" focusable="false">
+    <path class="bulb-wire" d="M22 0v19"/>
+    <rect class="bulb-socket" x="16" y="18" width="12" height="9" rx="2"/>
+    <path class="bulb-glass" d="M22 25c-8 0-13 6-13 13 0 5 3 9 7 12 2 2 3 4 3 7h6c0-3 1-5 3-7 4-3 7-7 7-12 0-7-5-13-13-13Z"/>
+    <path class="bulb-filament" d="m19 48-3-9 6 3 6-3-3 9M19 57h6m-5 4h4"/>
+    <g class="bulb-rays"><path d="M5 36H2m40 0h-3M9 25l-3-3m29 3 3-3M8 48l-3 2m31-2 3 2"/></g>
+  </svg>
+</button>
     </div>
   </header>
   <main id="main">
@@ -96,5 +104,5 @@
   </main>
 </div>
 <script type="module" src="content.js"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70623a0bb1d4454',t:'MTc5ODM1MTU4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70623a0bb1d4454',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
